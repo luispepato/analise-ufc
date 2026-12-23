@@ -15,9 +15,12 @@ Golpes significativos por round (total, cabeça, corpo e perna), retirados do UF
 | Corpo | 37 | 8 |
 | Perna | 5 | 4 |
 
+![Golpes na cabeça por round, Topuria x Gaethje](golpes_cabeca.png)
+
 - Topuria acertou mais no total, mas Gaethje acertou 24 golpes a mais na cabeça.
-- No 2º round, Topuria mudou o alvo: 24 dos seus 44 golpes foram no corpo, contra 1 de Gaethje.
-- Nos rounds 3 e 4, Gaethje venceu em golpes acertados por 47 a 24.
+- Gaethje acertou mais na cabeça nos rounds 1, 3 e 4.
+- No 2º round, 24 dos 44 golpes de Topuria foram no corpo.
+- Nos rounds 3 e 4, Gaethje venceu no total de golpes por 47 a 24.
 
 A luta terminou em nocaute técnico, com o córner de Topuria parando o combate após o 4º round.
 
@@ -30,8 +33,10 @@ Os dados não comprovam isso:
 - não analisei knockdowns, quedas nem tempo de controle.
 
 ## Como rodar
-Com o Python 3.12 ou superior:
+Com Python 3.12 ou superior:
 
 ```
+python -m pip install matplotlib
 python analise.py
+python grafico.py
 ```
