@@ -24,6 +24,8 @@ Golpes significativos por round (total, cabeça, corpo e perna), retirados do UF
 
 A luta terminou em nocaute técnico, com o córner de Topuria parando o combate após o 4º round.
 
+> **Principal achado:** Topuria acertou mais golpes no total (97 a 91), mas Gaethje acertou muito mais na cabeça (79 a 55).
+
 ## Hipótese e limites
 Minha hipótese é que o dano acumulado na cabeça, somado ao desgaste de Topuria depois de um 2º round intenso, decidiu a luta.
 
