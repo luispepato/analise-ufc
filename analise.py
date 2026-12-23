@@ -98,9 +98,6 @@ round4_gaethje = {
 rounds_topuria = [round1_topuria, round2_topuria, round3_topuria, round4_topuria]
 rounds_gaethje = [round1_gaethje, round2_gaethje, round3_gaethje, round4_gaethje]
 
-informacoes_topuria =[(1,29,58),(2,44,60),(3,7,15),(4,17,29)]
-informacoes_gaethje =[(1,32,68),(2,12,35),(3,22,36),(4,25,53)]
-
 def precisao (acertados, tentados):
     return acertados / tentados * 100
 
@@ -111,16 +108,22 @@ def informacoes_lutadores(informacoes1,informacoes2):
     acertados_total_topuria = 0
     acertados_total_gaethje = 0
 
+    cabeca_total_topuria = 0
+    cabeca_total_gaethje = 0
+
+    corpo_total_topuria = 0
+    corpo_total_gaethje = 0
+
     for a,b in zip (informacoes1,informacoes2):
         
         precisao_topuria = precisao(a["golpes_acertados"],a["golpes_tentados"])
         precisao_gaethje = precisao(b["golpes_acertados"],b["golpes_tentados"])
 
         print("ILIA TOPURIA (EL MATADOR):")
-        print(f"Round: {a["nround"]}, Golpes Acertados: {a["golpes_acertados"]}, Golpes Aplicados: {a["golpes_tentados"]}, Precisão: {precisao_topuria:.1f}%\n")
+        print(f"Round: {a["nround"]}, Golpes Acertados: {a["golpes_acertados"]}, Golpes Aplicados: {a["golpes_tentados"]}, Precisão: {precisao_topuria:.1f}%, Golpes na cabeça conectados do round: {a["cabeca_acertados"]}, Golpes no corpo conectados do round: {a["corpo_acertados"]}.\n")
 
         print("JUSTIN GAETHJE:")
-        print(f"Round: {b["nround"]}, Golpes Acertados: {b["golpes_acertados"]}, Golpes Aplicados: {b["golpes_tentados"]}, Precisão: {precisao_gaethje:.1f}%\n")
+        print(f"Round: {b["nround"]}, Golpes Acertados: {b["golpes_acertados"]}, Golpes Aplicados: {b["golpes_tentados"]}, Precisão: {precisao_gaethje:.1f}% , Golpes na cabeça conectados do round: {b["cabeca_acertados"]}, Golpes no corpo conectados do round: {b["corpo_acertados"]}.\n")
 
         diferenca = a["golpes_acertados"] - b["golpes_acertados"]
         
@@ -135,13 +138,23 @@ def informacoes_lutadores(informacoes1,informacoes2):
         acertados_total_topuria += a["golpes_acertados"]
         acertados_total_gaethje += b["golpes_acertados"]
 
-    return acertados_total_topuria, acertados_total_gaethje
+        cabeca_total_topuria += a["cabeca_acertados"]
+        cabeca_total_gaethje += b["cabeca_acertados"]
+
+        corpo_total_topuria += a["corpo_acertados"]
+        corpo_total_gaethje += b["corpo_acertados"]
+
+    return acertados_total_topuria, acertados_total_gaethje, cabeca_total_topuria, cabeca_total_gaethje, corpo_total_topuria, corpo_total_gaethje
 
 
-acertados_total_topuria, acertados_total_gaethje = informacoes_lutadores(rounds_topuria, rounds_gaethje)
+acertados_total_topuria, acertados_total_gaethje, cabeca_total_topuria, cabeca_total_gaethje, corpo_total_topuria, corpo_total_gaethje = informacoes_lutadores(rounds_topuria, rounds_gaethje)
 
-print(f"Totais de golpes certos de Ilia Topuria na luta: {acertados_total_topuria}.\n")
+print(f"Totais de golpes certos de Ilia Topuria na luta: {acertados_total_topuria}.")
 print(f"Totais de golpes certos de Justin Gaethje na luta: {acertados_total_gaethje}.\n")
+print(f"Totais de golpes certos de Ilia Topuria na cabeça na luta: {cabeca_total_topuria}.")
+print(f"Totais de golpes certos de Justin Gaethje na cabeça na luta: {cabeca_total_gaethje}.\n")
+print(f"Totais de golpes certos de Ilia Topuria no corpo na luta: {corpo_total_topuria}.")
+print(f"Totais de golpes certos de Justin Gaethje no corpo na luta: {corpo_total_gaethje}.\n")
 
 # Dados: Topuria dominou o R2, mas perdeu volume; Gaethje venceu R3 e R4 (47 a 24).
 # Hipótese: desgaste do Topuria após buscar o nocaute no R2 (a investigar).
