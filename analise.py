@@ -1,4 +1,102 @@
 # Golpes significativos por round. Fonte: UFCStats.
+round1_topuria = {
+    "nround": 1,
+    "golpes_acertados" : 29,
+    "golpes_tentados" : 58,
+    "cabeca_tentados": 48,
+    "cabeca_acertados": 19,
+    "corpo_tentados": 7,
+    "corpo_acertados": 7,
+    "perna_tentados": 3,
+    "perna_acertados": 3
+}
+
+round2_topuria = {
+    "nround": 2,
+    "golpes_acertados" : 44,
+    "golpes_tentados" : 60,
+    "cabeca_tentados": 30,
+    "cabeca_acertados": 19,
+    "corpo_tentados": 29,
+    "corpo_acertados": 24,
+    "perna_tentados": 1,
+    "perna_acertados": 1
+}
+
+round3_topuria = {
+    "nround": 3,
+    "golpes_acertados": 7,
+    "golpes_tentados": 15,
+    "cabeca_acertados": 5,
+    "cabeca_tentados" : 12,
+    "corpo_acertados": 2,
+    "corpo_tentados": 3,
+    "perna_acertados": 0,
+    "perna_tentados": 0
+}
+
+round4_topuria = {
+    "nround": 4,
+    "golpes_acertados": 17,
+    "golpes_tentados": 29,
+    "cabeca_acertados": 12,
+    "cabeca_tentados" : 22,
+    "corpo_acertados": 4,
+    "corpo_tentados": 6,
+    "perna_acertados": 1,
+    "perna_tentados": 1
+}
+
+round1_gaethje = {
+    "nround": 1,
+    "golpes_acertados": 32,
+    "golpes_tentados": 68,
+    "cabeca_acertados": 30,
+    "cabeca_tentados" : 65,
+    "corpo_acertados": 2,
+    "corpo_tentados": 2,
+    "perna_acertados": 0,
+    "perna_tentados": 1
+}
+
+round2_gaethje = {
+    "nround": 2,
+    "golpes_acertados": 12,
+    "golpes_tentados": 35,
+    "cabeca_acertados": 11,
+    "cabeca_tentados" : 32,
+    "corpo_acertados": 1,
+    "corpo_tentados": 3,
+    "perna_acertados": 0,
+    "perna_tentados": 0
+}
+
+round3_gaethje = {
+    "nround": 3,
+    "golpes_acertados": 22,
+    "golpes_tentados": 36,
+    "cabeca_acertados": 19,
+    "cabeca_tentados" : 32,
+    "corpo_acertados": 2,
+    "corpo_tentados": 3,
+    "perna_acertados": 1,
+    "perna_tentados": 1
+}
+
+round4_gaethje = {
+    "nround": 4,
+    "golpes_acertados": 25,
+    "golpes_tentados": 53,
+    "cabeca_acertados": 19,
+    "cabeca_tentados" : 46,
+    "corpo_acertados": 3,
+    "corpo_tentados": 4,
+    "perna_acertados": 3,
+    "perna_tentados": 3
+}
+
+rounds_topuria = [round1_topuria, round2_topuria, round3_topuria, round4_topuria]
+rounds_gaethje = [round1_gaethje, round2_gaethje, round3_gaethje, round4_gaethje]
 
 informacoes_topuria =[(1,29,58),(2,44,60),(3,7,15),(4,17,29)]
 informacoes_gaethje =[(1,32,68),(2,12,35),(3,22,36),(4,25,53)]
@@ -15,32 +113,32 @@ def informacoes_lutadores(informacoes1,informacoes2):
 
     for a,b in zip (informacoes1,informacoes2):
         
-        precisao_topuria = precisao(a[1],a[2])
-        precisao_gaethje = precisao(b[1],b[2])
+        precisao_topuria = precisao(a["golpes_acertados"],a["golpes_tentados"])
+        precisao_gaethje = precisao(b["golpes_acertados"],b["golpes_tentados"])
 
         print("ILIA TOPURIA (EL MATADOR):")
-        print(f"Round: {a[0]}, Golpes Acertados: {a[1]}, Golpes Aplicados: {a[2]}, Precisão: {precisao_topuria:.1f}%\n")
+        print(f"Round: {a["nround"]}, Golpes Acertados: {a["golpes_acertados"]}, Golpes Aplicados: {a["golpes_tentados"]}, Precisão: {precisao_topuria:.1f}%\n")
 
         print("JUSTIN GAETHJE:")
-        print(f"Round: {b[0]}, Golpes Acertados: {b[1]}, Golpes Aplicados: {b[2]}, Precisão: {precisao_gaethje:.1f}%\n")
+        print(f"Round: {b["nround"]}, Golpes Acertados: {b["golpes_acertados"]}, Golpes Aplicados: {b["golpes_tentados"]}, Precisão: {precisao_gaethje:.1f}%\n")
 
-        diferenca = a[1] - b[1]
+        diferenca = a["golpes_acertados"] - b["golpes_acertados"]
         
-        if a[1] > b[1]:
+        if a["golpes_acertados"] > b["golpes_acertados"]:
             print(f"Ilia Topuria, por {diferenca}.\n")
-        elif b[1] > a[1]:
+        elif b["golpes_acertados"] > a["golpes_acertados"]:
             diferenca = abs(diferenca)
             print(f"Justin Gaethje, por {diferenca}\n")
         else:
             print("Empate.\n")
 
-        acertados_total_topuria += a[1]
-        acertados_total_gaethje += b[1]
+        acertados_total_topuria += a["golpes_acertados"]
+        acertados_total_gaethje += b["golpes_acertados"]
 
     return acertados_total_topuria, acertados_total_gaethje
 
 
-acertados_total_topuria, acertados_total_gaethje = informacoes_lutadores(informacoes_topuria,informacoes_gaethje)
+acertados_total_topuria, acertados_total_gaethje = informacoes_lutadores(rounds_topuria, rounds_gaethje)
 
 print(f"Totais de golpes certos de Ilia Topuria na luta: {acertados_total_topuria}.\n")
 print(f"Totais de golpes certos de Justin Gaethje na luta: {acertados_total_gaethje}.\n")
