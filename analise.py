@@ -151,8 +151,10 @@ acertados_total_topuria, acertados_total_gaethje, cabeca_total_topuria, cabeca_t
 
 print(f"Totais de golpes certos de Ilia Topuria na luta: {acertados_total_topuria}.")
 print(f"Totais de golpes certos de Justin Gaethje na luta: {acertados_total_gaethje}.\n")
+
 print(f"Totais de golpes certos de Ilia Topuria na cabeça na luta: {cabeca_total_topuria}.")
 print(f"Totais de golpes certos de Justin Gaethje na cabeça na luta: {cabeca_total_gaethje}.\n")
+
 print(f"Totais de golpes certos de Ilia Topuria no corpo na luta: {corpo_total_topuria}.")
 print(f"Totais de golpes certos de Justin Gaethje no corpo na luta: {corpo_total_gaethje}.\n")
 
